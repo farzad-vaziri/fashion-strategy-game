@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fashion Strategy Game · three classroom games · Farzad Vaziri</title>
+<meta name="description" content="The Fashion Strategy Game: three browser games that teach marketing and strategy by launching fashion brands. Watch a simulated class, play alone, or run a live class with phones and a projector. With a guide for tutors.">
+<meta name="color-scheme" content="light dark">
+<style>@font-face{font-family:'Bodoni Moda';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/bodoni-moda-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Bodoni Moda';font-style:italic;font-weight:400;font-display:swap;src:url(assets/fonts/bodoni-moda-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Bodoni Moda';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/bodoni-moda-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Bodoni Moda';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/bodoni-moda-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/jost-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/jost-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/jost-latin-600-normal.woff2) format('woff2')}
+:root{--bg:#fbfaf7;--ink:#121110;--muted:#6b665f;--line:#dcd6cc;--sand:#efe9df;--acc:#c2185b;--card:#fff;--btnt:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#0f0e0d;--ink:#f2eee8;--muted:#aaa39a;--line:#2e2b27;--sand:#1a1816;--acc:#ff5c9a;--card:#171513;--btnt:#0f0e0d}img{filter:brightness(.92)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.06rem/1.65 'Jost',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1220px;margin:0 auto;padding:0 32px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--card);padding:6px 10px;z-index:9}
+h1,h2,h3{font-family:'Bodoni Moda',Didot,'Times New Roman',serif;font-weight:400;margin:0;letter-spacing:-.01em}
+.lkn,.kicker,.topbar,.meta,nav.top a,.eyebrow{font-family:'Jost',sans-serif;text-transform:uppercase;letter-spacing:.18em;font-size:.76rem;font-weight:500}
+.topbar{border-bottom:1px solid var(--ink)}
+.topbar .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px}
+nav.top{display:flex;justify-content:center;gap:34px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--line)}
+nav.top a{text-decoration:none}nav.top a:hover{color:var(--acc)}
+/* hero */
+.mast{text-align:center;padding:64px 0 34px}
+.mast .eyebrow{color:var(--acc);margin:0 0 18px}
+h1{font-size:clamp(3rem,9vw,7.6rem);line-height:.92;font-weight:400}
+h1 i{font-style:italic;color:var(--acc)}
+.mast .deck{font:400 1.32rem/1.5 'Bodoni Moda',serif;font-style:italic;max-width:38em;margin:26px auto 0;color:var(--muted)}
+.looks{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding:26px 0 70px}
+.lk{text-decoration:none;display:block;border-top:2px solid var(--ink);padding-top:14px}
+.lk figure{margin:0 0 14px;overflow:hidden;background:var(--sand);aspect-ratio:4/3}
+.lk figure img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .4s}
+.lk:hover figure img{transform:scale(1.03)}
+.lk span{display:block}
+.lkv{font:400 2.1rem/1.1 'Bodoni Moda',serif;font-style:italic;margin:6px 0 4px}
+.lk .lkn{color:var(--acc)}
+.lkt{font-weight:600}
+.lkb{color:var(--muted);font-size:.98rem;margin-top:4px}
+/* brief */
+.brief{background:var(--ink);color:var(--bg);padding:70px 0}
+.brief .eyebrow{color:var(--acc)}
+.brief h2{font-size:clamp(2.2rem,4.6vw,3.6rem);margin:8px 0 34px;max-width:16em;line-height:1.05}
+.bgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid rgba(255,255,255,.25)}
+@media (prefers-color-scheme:dark){.bgrid{border-color:rgba(0,0,0,.2)}}
+.bgrid>div{padding:20px 22px 6px 0;border-right:1px solid rgba(128,128,128,.35);margin-right:22px}
+.bgrid>div:last-child{border-right:0;margin-right:0}
+.bgrid b.n{display:block;font:400 3rem/1 'Bodoni Moda',serif;color:var(--acc);margin-bottom:10px}
+.bgrid h3{font-size:1.35rem;margin-bottom:6px}
+.bgrid p{margin:0;opacity:.85;font-size:1rem}
+.segs{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px;align-items:baseline}
+.segs .lab{opacity:.7;margin-right:6px}
+.segs span.s{border:1px solid rgba(128,128,128,.55);border-radius:40px;padding:6px 14px;font-size:.95rem}
+.segs span.s b{font-weight:600;margin-right:6px}
+/* looks */
+.look{padding:84px 0 30px;border-bottom:1px solid var(--line)}
+.spread{display:grid;grid-template-columns:1.35fr 1fr;gap:56px;align-items:center}
+.look.rev .spread{grid-template-columns:1fr 1.35fr}.look.rev .hero-img{order:2}
+.hero-img{margin:0;box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
+.hero-img img{border:1px solid var(--line)}
+.copy .lkn.big{color:var(--acc);font-size:.82rem}
+.copy .live::before{content:"● "}
+.kicker{margin:10px 0 2px;color:var(--muted)}
+.copy h2{font-size:clamp(2.1rem,4vw,3.3rem);line-height:1.05}
+.copy h2 a{text-decoration:none}.copy h2 a:hover{font-style:italic}
+.meta{color:var(--muted);margin:12px 0 16px;letter-spacing:.12em;line-height:1.6}
+.lede{font-size:1.12rem;margin:0}
+.links{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin:24px 0 0}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);text-decoration:none;text-transform:uppercase;letter-spacing:.16em;font-size:.82rem;font-weight:500;padding:14px 22px}
+.btn:hover{background:var(--acc);color:#fff}
+.more{text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;text-underline-offset:5px}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
+.strip figure{margin:0}.strip img{border:1px solid var(--line)}
+figcaption{font-size:.86rem;color:var(--muted);margin-top:8px}
+.strip figcaption{text-transform:uppercase;letter-spacing:.12em;font-size:.72rem;color:var(--ink)}
+.phones{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:50px;max-width:900px;margin-left:auto;margin-right:auto}
+.phone{margin:0;text-align:center}
+.phone img{border:8px solid var(--ink);border-radius:26px;margin:0 auto;max-width:260px;box-shadow:0 18px 40px -20px rgba(0,0,0,.45)}
+.phone figcaption{text-transform:uppercase;letter-spacing:.14em;font-size:.74rem;color:var(--ink);margin-top:14px}
+/* guide */
+.guide{padding:84px 0 60px;background:var(--sand)}
+.guide .eyebrow{color:var(--acc)}
+.guide h2{font-size:clamp(2.2rem,4.6vw,3.5rem);margin:8px 0 10px}
+.guide .sub{color:var(--muted);max-width:44em;margin:0 0 34px;font-size:1.1rem}
+.timing{display:grid;grid-template-columns:5fr 8fr 8fr 8fr 8fr 10fr;margin:0 0 40px;border:1px solid var(--ink)}
+.timing div{padding:10px 12px;border-right:1px solid var(--ink)}
+.timing div:last-child{border-right:0}
+.timing b{display:block;font:400 1.7rem/1 'Bodoni Moda',serif}
+.timing span{font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+.timing div:nth-child(n+2):nth-child(-n+5){background:rgba(194,24,91,.08)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 36px;counter-reset:s}
+.steps li{counter-increment:s;border-top:1px solid var(--ink);padding:16px 0 24px}
+.steps li::before{content:counter(s,decimal-leading-zero);font:400 2.4rem/1 'Bodoni Moda',serif;color:var(--acc);display:block;margin-bottom:8px}
+.steps h3{font-size:1.3rem;margin-bottom:4px}
+.steps p{margin:0}
+.boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:34px}
+.box{background:var(--card);border:1px solid var(--line);padding:22px 24px}
+.box h3{font-size:1.3rem;margin-bottom:10px}
+.box ul,.box ol{margin:0;padding-left:1.1em}.box li{margin-bottom:8px}
+.box .lkn{color:var(--acc);display:block;margin-bottom:6px}
+/* notes */
+.notes{padding:84px 0 60px}
+.notes h2{font-size:clamp(2.2rem,4.6vw,3.5rem);margin:8px 0 26px}
+.notes .eyebrow{color:var(--acc)}
+.note{border-top:1px solid var(--ink)}
+.note:last-of-type{border-bottom:1px solid var(--ink)}
+.note summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:110px 1fr auto;gap:20px;align-items:baseline;padding:20px 0}
+.note summary::-webkit-details-marker{display:none}
+.note summary .lkn{color:var(--acc)}
+.nt{font:400 1.6rem/1.2 'Bodoni Moda',serif}
+.nm{font-size:.82rem;color:var(--muted);text-align:right;max-width:24em}
+.note summary:hover .nt{font-style:italic}
+.nin{padding:0 0 30px 130px}
+.nr{display:grid;grid-template-columns:170px 1fr;gap:20px;border-top:1px solid var(--line);padding:12px 0}
+.nr h4{margin:2px 0 0;text-transform:uppercase;letter-spacing:.16em;font-size:.74rem;font-weight:600;color:var(--acc)}
+.nr p,.nr ul{margin:0}.nr ul{padding-left:1.1em}.nr li{margin-bottom:5px}
+.nfig{margin:18px 0 0;max-width:820px}.nfig img{border:1px solid var(--line)}
+footer{background:var(--ink);color:var(--bg);padding:40px 0 50px;font-size:.95rem}
+footer .wrap{display:grid;grid-template-columns:1fr 2fr;gap:40px}
+footer h2{font-size:1.8rem;font-style:italic}
+footer p{margin:0 0 10px;opacity:.85}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media (max-width:980px){.looks{grid-template-columns:1fr 1fr}.spread,.look.rev .spread{grid-template-columns:1fr;gap:30px}.look.rev .hero-img{order:0}
+ .bgrid{grid-template-columns:1fr 1fr}.bgrid>div:nth-child(2){border-right:0;margin-right:0}.steps,.boxes{grid-template-columns:1fr 1fr}.strip{grid-template-columns:1fr 1fr}
+ .nin{padding-left:0}footer .wrap{grid-template-columns:1fr;gap:10px}}
+@media (max-width:640px){.wrap{padding:0 18px}.topbar .wrap span:last-child{display:none}nav.top{gap:16px}.mast{padding:40px 0 20px}.mast .deck{font-size:1.12rem}
+ .looks{grid-template-columns:1fr;padding-bottom:44px}.bgrid{grid-template-columns:1fr}.bgrid>div{border-right:0;margin-right:0;border-bottom:1px solid rgba(128,128,128,.35)}
+ .look{padding:56px 0 24px}.steps,.boxes{grid-template-columns:1fr}.phones{grid-template-columns:1fr 1fr 1fr;gap:10px}.phone img{border-width:5px;border-radius:16px}
+ .timing{grid-template-columns:repeat(3,1fr)}.timing div:nth-child(3){border-right:0}.timing div:nth-child(-n+3){border-bottom:1px solid var(--ink)}
+ .note summary{grid-template-columns:1fr;gap:4px}.nm{text-align:left}.nr{grid-template-columns:1fr;gap:4px}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar"><div class="wrap"><span>Fashion Strategy Game · Farzad Vaziri</span><span>Three live browser games · simulated market</span></div></div>
+<nav class="top" aria-label="Sections"><a href="#looks">The games</a><a href="#brief">How it works</a><a href="#live">Run a class</a><a href="#guide">Tutor guide</a><a href="#notes">Behind the games</a></nav>
+<main id="main">
+<header class="mast"><div class="wrap">
+  <p class="eyebrow">A classroom game in three looks</p>
+  <h1>Fashion <i>Strategy</i><br>Game</h1>
+  <p class="deck">Students launch rival fashion brands, steer them through four seasons of market shocks, and find out that who wins depends on what you count. Watch a class play, try it yourself, or run it live with your own students.</p>
+</div></header>
+<section id="looks" aria-label="The three games"><div class="wrap"><div class="looks"><a class="lk" href="#demo"><figure><img src="assets/previews/fmg-main.jpg" width="1400" height="743" alt="Three brand cards for KRAAK, Halden Rowe and silt studio above the share race across four seasons"></figure>
+  <span class="lkn">Look 01</span><span class="lkv">Watch</span><span class="lkt">The Fashion Market Game</span><span class="lkb">A whole simulated class, played for you: three student teams, four seasons and the debrief, step by step.</span></a><a class="lk" href="#solo"><figure><img src="assets/previews/fmsp-card.jpg" width="1000" height="625" alt="A shock card from the single-player game with the identity map and arrows showing how shopper groups move"></figure>
+  <span class="lkn">Look 02</span><span class="lkv">Play</span><span class="lkt">The Fashion Market Game: Single Player</span><span class="lkb">Build your own label and take on three computer brands. A set scenario, or random shocks with a game number.</span></a><a class="lk" href="#live"><figure><img src="assets/previews/mp-card.jpg" width="1200" height="750" alt="Tutor projector screen in season one: the shock card, submission tracker and the identity map showing where shopper groups moved"></figure>
+  <span class="lkn">Look 03</span><span class="lkv">Run a class</span><span class="lkt">The Fashion Market Game: Multiplayer</span><span class="lkb">The live classroom version: phones and a projector, up to six teams plus computer brands, the tutor runs the rounds.</span></a></div></div></section>
+
+<section class="brief" id="brief" aria-labelledby="brief-h"><div class="wrap">
+  <p class="eyebrow">How the game works</p>
+  <h2 id="brief-h">One market, four seasons, a hundred thousand shoppers.</h2>
+  <div class="bgrid"><div><b class="n">01</b><h3>Build a brand</h3><p>Name it, pick a colour and set two identity dials: quiet ↔ loud and classic ↔ experimental. The wordmark changes as you go.</p></div><div><b class="n">02</b><h3>Four seasons, four shocks</h3><p>SS27 to AW28. Each season opens with a market shock, such as a streetwear trend going viral, that moves the shopper groups and changes the costs.</p></div><div><b class="n">03</b><h3>Six decisions</h3><p>Price, design, sustainability, marketing, how much to produce, and whether to shift your identity (at a cost).</p></div><div><b class="n">04</b><h3>Two ways to win</h3><p><b>Profit only</b>, or <b>profit, people and planet</b>: half profit rank, a quarter sustainability, a quarter low waste. The winner often changes.</p></div></div>
+  <p class="segs"><span class="lab lkn">Shopper groups</span><span class="s"><b>Value</b>40,000</span><span class="s"><b>Trend-led</b>30,000</span><span class="s"><b>Conscious</b>15,000</span><span class="s"><b>Premium</b>15,000</span></p>
+</div></section>
+
+<section class="look" id="demo" aria-labelledby="demo-h"><div class="wrap">
+  <div class="spread">
+    <figure class="hero-img"><a href="https://fashion-market-game.streamlit.app" target="_blank" rel="noopener"><img src="assets/previews/fmg-main.jpg" width="1400" height="743" loading="lazy" alt="Three brand cards for KRAAK, Halden Rowe and silt studio above the share race across four seasons"></a></figure>
+    <div class="copy">
+      <p class="lkn big">Look 01 <span class="dot">·</span> <span class="live">Live</span></p>
+      <p class="kicker">Watch</p>
+      <h2 id="demo-h"><a href="https://fashion-market-game.streamlit.app" target="_blank" rel="noopener">The Fashion Market Game</a></h2>
+      <p class="meta">Simulated classroom · 3 teams · 4 seasons (SS27–AW28) · 100,000 shoppers a season</p>
+      <p class="lede">What happens when three student teams launch rival fashion brands? Step through a simulated classroom game season by season, watch market shocks hit, and see which brand identity wins the customers.</p>
+      <p class="links"><a class="btn" href="https://fashion-market-game.streamlit.app" target="_blank" rel="noopener">Open the game →</a><a class="more" href="#n-demo">How it works ↓</a></p>
+    </div>
+  </div>
+  <div class="strip"><figure><img src="assets/previews/fmg-decisions.jpg" width="800" height="600" loading="lazy" alt="Each team's decisions for SS28 with arrows and notes"><figcaption>Team decisions</figcaption></figure><figure><img src="assets/previews/fmg-stock.jpg" width="800" height="600" loading="lazy" alt="Where each brand's stock went, and profit this season"><figcaption>Stock and profit</figcaption></figure><figure><img src="assets/previews/fmg-segments.jpg" width="800" height="600" loading="lazy" alt="Heatmap of which brand won which shopper group"><figcaption>Who won which shoppers</figcaption></figure><figure><img src="assets/previews/fmg-waste.jpg" width="800" height="600" loading="lazy" alt="Cumulative profit against units wasted for each brand"><figcaption>Profit against waste</figcaption></figure></div>
+</div></section>
+
+<section class="look rev" id="solo" aria-labelledby="solo-h"><div class="wrap">
+  <div class="spread">
+    <figure class="hero-img"><a href="https://fashion-market-game-single-player.streamlit.app" target="_blank" rel="noopener"><img src="assets/previews/fmsp-card.jpg" width="1000" height="625" loading="lazy" alt="A shock card from the single-player game with the identity map and arrows showing how shopper groups move"></a></figure>
+    <div class="copy">
+      <p class="lkn big">Look 02 <span class="dot">·</span> <span class="live">Live</span></p>
+      <p class="kicker">Play</p>
+      <h2 id="solo-h"><a href="https://fashion-market-game-single-player.streamlit.app" target="_blank" rel="noopener">The Fashion Market Game: Single Player</a></h2>
+      <p class="meta">One player against three computer brands · 4 seasons · a set scenario or 8 random shocks</p>
+      <p class="lede">Can you outsmart three rival fashion brands? Build your own label, set its identity, and steer it through four seasons of shifting tastes and market shocks.</p>
+      <p class="links"><a class="btn" href="https://fashion-market-game-single-player.streamlit.app" target="_blank" rel="noopener">Open the game →</a><a class="more" href="#n-solo">How it works ↓</a></p>
+    </div>
+  </div>
+  
+</div></section>
+
+<section class="look" id="live" aria-labelledby="live-h"><div class="wrap">
+  <div class="spread">
+    <figure class="hero-img"><a href="https://fashion-market-game-multiplayer.streamlit.app" target="_blank" rel="noopener"><img src="assets/previews/mp-card.jpg" width="1200" height="750" loading="lazy" alt="Tutor projector screen in season one: the shock card, submission tracker and the identity map showing where shopper groups moved"></a></figure>
+    <div class="copy">
+      <p class="lkn big">Look 03 <span class="dot">·</span> <span class="live">Live</span></p>
+      <p class="kicker">Run a class</p>
+      <h2 id="live-h"><a href="https://fashion-market-game-multiplayer.streamlit.app" target="_blank" rel="noopener">The Fashion Market Game: Multiplayer</a></h2>
+      <p class="meta">1–6 student teams + 0–4 computer teams · 4 seasons (SS27–AW28) · phones + projector</p>
+      <p class="lede">Run the game live in class. Put the tutor screen on the projector; teams join from their phones with a four-letter room code (no accounts, no passwords), build their brands and play four seasons against each other and computer teams while you run the rounds.</p>
+      <p class="links"><a class="btn" href="https://fashion-market-game-multiplayer.streamlit.app" target="_blank" rel="noopener">Open the game →</a><a class="more" href="#n-live">How it works ↓</a></p>
+    </div>
+  </div>
+  <div class="phones"><figure class="phone"><img src="assets/previews/ph-team-build.jpg" width="420" height="808" loading="lazy" alt="Phone screen: build your brand with a name, colour and two identity dials, and a live brand card"><figcaption>1 · Build the brand</figcaption></figure><figure class="phone"><img src="assets/previews/ph-team-decide.jpg" width="420" height="808" loading="lazy" alt="Phone screen: the season's shock card, what it means for your brand, and the decision form"><figcaption>2 · Read the shock, decide</figcaption></figure><figure class="phone"><img src="assets/previews/ph-team-results.jpg" width="420" height="808" loading="lazy" alt="Phone screen: the team's share, profit, cash, waste and rank after the season"><figcaption>3 · See the results</figcaption></figure></div>
+</div></section>
+
+<section class="guide" id="guide" aria-labelledby="guide-h"><div class="wrap">
+  <p class="eyebrow">Tutor guide</p>
+  <h2 id="guide-h">Running a live class</h2>
+  <p class="sub">About 50 minutes with the live version. You need the projector, one phone per team and the link. Nothing to install, no student accounts.</p>
+  <div class="timing" aria-label="Suggested timing in minutes"><div><b>5<small style='font-size:.6em'> min</small></b><span>Set up and join</span></div><div><b>8<small style='font-size:.6em'> min</small></b><span>SS27</span></div><div><b>8<small style='font-size:.6em'> min</small></b><span>AW27</span></div><div><b>8<small style='font-size:.6em'> min</small></b><span>SS28</span></div><div><b>8<small style='font-size:.6em'> min</small></b><span>AW28</span></div><div><b>10<small style='font-size:.6em'> min</small></b><span>Debrief</span></div></div>
+  <ol class="steps"><li><h3>Before class</h3><p>Open the app a minute early (free apps sleep when idle). Press <b>Host a game</b> and note the host PIN, shown once.</p></li><li><h3>Set up</h3><p>Choose 1–6 student teams, 0–4 computer teams (at most eight brands), <b>Set scenario</b> or <b>Random shocks</b>, and an optional decision timer. Press <b>Open lobby</b>.</p></li><li><h3>Teams join</h3><p>Put the screen on the projector. Each team scans the QR code with one phone, picks its slot, names its brand, chooses a colour, sets two identity dials and presses <b>Ready</b>.</p></li><li><h3>Start</h3><p>Press <b>Start game</b>. Teams not ready by then become computer teams (or are left out if you turned that off).</p></li><li><h3>Four seasons</h3><p>Each season the projector shows the shock and how shopper groups moved. Teams decide on their phones; the tracker shows who has submitted. Press <b>Run</b>, talk through the results, then <b>Next season</b>.</p></li><li><h3>Debrief</h3><p>Final standings under both scoring rules, every brand's path, who won which shoppers, profit against waste and three discussion questions. Download the game file and results, then end the game.</p></li></ol>
+  <div class="boxes">
+    <div class="box"><span class="lkn">If something goes wrong</span><h3>Recovering a game</h3><ul>
+      <li><b>Page refreshed or tab closed:</b> on the start page, use <i>Resume a game</i> with the room code and host PIN.</li>
+      <li><b>App restarted:</b> upload the game file you downloaded (download it after each season if the class matters). Phones rejoin with their links.</li>
+      <li><b>A phone died:</b> Tutor tools → <i>Free slot</i>, then the team rejoins from another phone.</li></ul></div>
+    <div class="box"><span class="lkn">Learning outcomes</span><h3>By the end, students can</h3><ul><li>Explain <b>segmentation and positioning</b>, and spot a gap in the market.</li><li>Reason about <b>price sensitivity</b> across different customer groups.</li><li>Weigh <b>inventory risk</b>: the cost of selling out against the cost of waste.</li><li>Discuss the <b>sustainability trade-off</b> and how the scoring rule changes who wins.</li><li>Anticipate <b>competitive response</b> and react to market shocks.</li><li>Make <b>data-informed decisions</b> from a dashboard of results.</li></ul></div>
+    <div class="box"><span class="lkn">After the classroom demo</span><h3>Questions for the debrief</h3><ol><li>Nobody occupied loud + classic. Should someone have, and who would they have taken shoppers from?</li><li>Was KRAAK's growth worth its waste? What would you have produced in SS28?</li><li>Halden Rowe sold out three seasons running. Was that discipline, or money left on the table?</li><li>silt studio never wasted a unit, but never had enough stock either. How would you plan production?</li><li>If a brand could move one dial for the final season, which brand should, and which way?</li></ol></div>
+  </div>
+  <p class="sub" style="margin-top:30px"><b>Trying it alone?</b> On the live game's start page, <i>Quick demo</i> opens the tutor screen with one team and three computer brands; open the team view in a new tab and play both sides.</p>
+</div></section>
+
+<section class="notes" id="notes" aria-labelledby="notes-h"><div class="wrap">
+  <p class="eyebrow">Behind the games</p>
+  <h2 id="notes-h">How each game works</h2>
+  <details class="note" id="n-demo"><summary><span class="lkn">Look 01</span><span class="nt">The Fashion Market Game</span><span class="nm">Simulated classroom · 3 teams · 4 seasons (SS27–AW28) · 100,000 shoppers a season</span></summary>
+    <div class="nin"><div class="nr"><h4>Question</h4><p>What happens when three student teams launch rival fashion brands with different identities, and which identity and strategy wins the customers through four seasons of market shocks?</p></div><div class="nr"><h4>Data</h4><p>All simulated (seed 42) and labelled "Simulated classroom": fictional teams, students and brands (KRAAK, Halden Rowe and silt studio, each name checked against real fashion brands) and four shopper groups: Value (40,000), Trend-led (30,000), Conscious (15,000) and Premium (15,000).</p></div><div class="nr"><h4>Method</h4><ul><li>Shoppers choose between brands, or buy elsewhere, with a multinomial logit model: price, perceived design, sustainability, awareness and distance from the brand's identity to the group's ideal all matter.</li><li>Sales are capped by what each team produced; leftover stock is half marked down and half wasted. Awareness carries over from season to season.</li><li>Four shocks: a viral trend, a 15% cotton price rise, a supplier scandal that hits whoever has the weakest sustainability record, and a quiet-luxury turn.</li><li>Two scoring rules: profit only, and "profit, people and planet" (half profit rank, a quarter sustainability, a quarter low waste). Automated tests check that the story stays teachable.</li></ul></div><div class="nr"><h4>Main results</h4><p>KRAAK leads the share race in the first two seasons; the scandal hands the lead to silt studio in SS28, and KRAAK takes it back in AW28. Under "profit only" KRAAK wins with £518k but wastes 9,348 units; under "profit, people and planet" silt studio wins (0.75 against KRAAK's 0.72 and Halden Rowe's 0.39). Each brand wins one shopper group, and the loud-and-classic corner is left empty for the class to argue about.</p></div><div class="nr"><h4>What you can explore</h4><p>Step through the launch, four seasons and the debrief, or press Play; shock cards; each team's decisions and notes; the share race; the identity map with moving shopper zones; stock, profit and a leaderboard that switches scoring rule; a three-sentence story of each round; and a debrief with discussion questions and tutor notes.</p></div><div class="nr"><h4>Caveats</h4><ul><li>A precomputed demonstration of one classroom run, tuned by hand for teaching.</li><li>A deliberately simple model of demand, not a forecast of any real market.</li></ul></div><figure class="nfig"><img src="assets/previews/fmg-fig.jpg" width="1040" height="375" loading="lazy" alt="Two leaderboards side by side: KRAAK wins on profit only, silt studio wins on profit, people and planet"><figcaption>The debrief: who wins depends on what you count.</figcaption></figure></div></details><details class="note" id="n-solo"><summary><span class="lkn">Look 02</span><span class="nt">The Fashion Market Game: Single Player</span><span class="nm">One player against three computer brands · 4 seasons · a set scenario or 8 random shocks</span></summary>
+    <div class="nin"><div class="nr"><h4>Question</h4><p>Can a student build a brand and steer it through four seasons of shifting tastes and shocks better than three rule-based rival brands?</p></div><div class="nr"><h4>Data</h4><p>All simulated and labelled "Simulated market". The demo's model, brands and colours are reused. Two modes: a set scenario (the demo's four shocks, so the same decisions always give the same result) and random shocks, which draws four of eight shocks from a game number that can be typed in or shared as a link.</p></div><div class="nr"><h4>Method</h4><ul><li>Each season the shock is revealed first, with arrows on the identity map showing how shopper groups move, then the player decides price, design, sustainability, marketing, production and any change of identity, with a live cost preview.</li><li>Repositioning has a price: up to 0.4 per dial a season, a fee of up to £50k and a temporary dip in awareness. The rivals follow simple written rules and react if the player takes more than 15% of their closest shopper group.</li><li>Balance-checked by simulation, colour-checked for colour-vision deficiency, and covered by 91 automated tests.</li></ul></div><div class="nr"><h4>Main results</h4><p>The game is hard to win by luck: random strategies win on profit alone in about one game in ten (9.4% in the set scenario, 10.6% with random shocks). A focused strategy works: the "Conscious specialist" wins under both scoring rules in the set scenario, which is the hint in the tutor notes. The empty loud-and-classic corner looks like a gap in the market, but no shoppers live there.</p></div><div class="nr"><h4>What you can explore</h4><p>Build a label (name, one of six palettes, two identity dials and a live wordmark); play four seasons with shocks, decisions and results (share race, identity map with trails, stock, leaderboard, round story); then a debrief with both scoring rules, your path, best and worst season, reflection questions, and play again or replay.</p></div><div class="nr"><h4>Caveats</h4><ul><li>The game lives only in the visitor's browser session: refreshing the page starts again.</li><li>Rivals follow simple rules; the market is a teaching model, not a real one.</li></ul></div><figure class="nfig"><img src="assets/previews/fmsp-fig.jpg" width="1040" height="805" loading="lazy" alt="Build your label screen: brand name, palette, two identity dials and the live wordmark, with the brand's position on the identity map"><figcaption>Build your label: the wordmark and map position update as you set the dials.</figcaption></figure></div></details><details class="note" id="n-live"><summary><span class="lkn">Look 03</span><span class="nt">The Fashion Market Game: Multiplayer</span><span class="nm">1–6 student teams + 0–4 computer teams · 4 seasons (SS27–AW28) · phones + projector</span></summary>
+    <div class="nin"><div class="nr"><h4>Question</h4><p>Can a whole class play the market game live, each team on its own phone, with the tutor running the seasons from the projector and no accounts or set-up for students?</p></div><div class="nr"><h4>Data</h4><p>None: a simulated market, labelled as such. The market model is the classroom demo's, unchanged. Computer teams use the demo's brands (KRAAK, Halden Rowe, silt studio) and then invented names, and are labelled "Computer" on every screen.</p></div><div class="nr"><h4>Method</h4><ul><li>One app with three views chosen by the link: a start page, the tutor's projector screen and each team's phone.</li><li>A shared game store behind a lock and a state machine that only the tutor can move forward (lobby, four seasons of deciding and results, debrief), so a double click or a second tab can't skip a step.</li><li>Four-letter room codes, a one-off host PIN and secret team links; a phone that locks or refreshes rejoins its own team.</li><li>Only small status parts refresh every 2.5 seconds; every change is autosaved, and a downloadable game file restores the room after a restart.</li><li>Computer teams play randomly within simple rules from a seeded generator; a set scenario or random shocks with a game number make every game reproducible.</li></ul></div><div class="nr"><h4>Main results</h4><p>One tutor plus up to six phones and four computer teams (at most eight brands) play SS27, AW27, SS28 and AW28. Teams can change their decisions until the tutor runs the round; a team that hasn't submitted keeps last season's decisions, flagged "auto". Each results screen shows the round's story, the share race, a leaderboard under both scoring rules, the identity map and where the stock went; the debrief adds every brand's path, who won which shoppers, profit against waste and three discussion questions, with a game file and results CSV to download.</p></div><div class="nr"><h4>What you can explore</h4><p>Host a game (choose teams, computer teams, shocks, an optional decision timer), join one from a phone, or press Quick demo to play both sides on one computer: the tutor screen in one tab and a team's phone view in another.</p></div><div class="nr"><h4>Caveats</h4><ul><li>Made for small classes and interview demos: all rooms live in one server's memory, so a restart mid-class needs the resume steps.</li><li>The free hosting sleeps when idle: open it a minute before class. Phones must be able to reach streamlit.app (some school networks block it).</li></ul></div><figure class="nfig"><img src="assets/previews/mp-fig.jpg" width="1200" height="750" loading="lazy" alt="Tutor results screen after the first season: the round story, share of shoppers by season, a leaderboard under two scoring rules, the identity map and where each brand's stock went"><figcaption>After each season the projector shows the story of the round, the share race, both leaderboards, the identity map and where the stock went.</figcaption></figure></div></details>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <div><h2>Farzad Vaziri</h2><p>Fashion Strategy Game: three live browser games.</p></div>
+  <div>
+    <p><b>Simulated market.</b> All brands, teams and figures are fictional; there is no external data. The market is a teaching model, not a forecast of any real market.</p>
+    <p><b>Please note.</b> The games run on a free hosting plan and can take up to 30 seconds to wake; for a class, open the live game a minute early.</p>
+  </div>
+</div></footer>
+<script>
+(function(){function op(){var h=location.hash;if(h&&h.indexOf('#n-')===0){var d=document.getElementById(h.slice(1));if(d){d.open=true;d.scrollIntoView();}}}
+window.addEventListener('hashchange',op);op();})();
+</script>
+</body>
+</html>
